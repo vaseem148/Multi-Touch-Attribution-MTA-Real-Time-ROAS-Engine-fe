@@ -196,6 +196,7 @@ function ShopLink() {
     <Link
       href="/shop"
       target="_blank"
+      prefetch={false}
       className="group flex items-start gap-2.5 rounded-lg border bg-background/60 p-3 text-start transition-colors outline-none hover:border-input focus-visible:ring-2 focus-visible:ring-ring/70"
     >
       <ShoppingBagIcon className="mt-0.5 size-4 shrink-0 text-money-text" aria-hidden />

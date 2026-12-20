@@ -82,6 +82,20 @@ async function buy() {
   await page.evaluate(() => window.scrollTo(0, 0));
 }
 
+/** On the live page a new order pushes the others down. Wait until two seconds pass without one. */
+const atRest = () =>
+  page.waitForFunction(
+    () => {
+      const newest = document.querySelector('[data-order]')?.dataset.order;
+      if (window.newest !== newest || !window.since) {
+        window.newest = newest;
+        window.since = performance.now();
+      }
+      return performance.now() - window.since > 2_000;
+    },
+    { polling: 100 },
+  );
+
 const agree = async () => {
   if (await page.$('[data-consent-banner]')) await click('[data-consent-answer="yes"]');
 };
@@ -127,7 +141,10 @@ for (const shot of SHOTS.filter(({ name }) => !only || only.includes(name))) {
     await page.setViewport({ width, height: tall });
   }
   await act?.();
+  // The browser of this script has no scrollbars, so the room kept for them would stay empty.
+  await page.addStyleTag({ content: 'html { scrollbar-gutter: auto !important }' });
   await sleep(1_500);
+  if (path === '/live') await atRest();
   await page.screenshot({ path: `${OUT}${name}.png` });
   console.log(`${name}.png`);
 }

@@ -31,6 +31,8 @@ export function PrivacyTab() {
             {t('demo')}{' '}
             <Link
               href="/shop"
+              target="_blank"
+              prefetch={false}
               className="inline-flex items-center gap-0.5 font-medium text-truth-text underline-offset-4 hover:underline"
             >
               {t('openShop')}
