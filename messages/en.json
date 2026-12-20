@@ -1,0 +1,1853 @@
+{
+  "meta": {
+    "title": "Nisba: which ad really sold it",
+    "description": "Nisba splits every order over the visits before it, tests channels with regional experiments, and corrects the credit with what it measured."
+  },
+  "common": {
+    "product": "Nisba",
+    "errorTitle": "This could not be loaded",
+    "errorBody": "Something went wrong on our side. Try again.",
+    "retry": "Try again",
+    "stale": "These numbers may be old. The last update failed.",
+    "close": "Close",
+    "cancel": "Cancel",
+    "save": "Save",
+    "saved": "Saved",
+    "copy": "Copy",
+    "copied": "Copied",
+    "remove": "Remove",
+    "back": "Back",
+    "next": "Next",
+    "language": "العربية",
+    "theme": "Switch between dark and light",
+    "failed": "That did not work. Try again.",
+    "signOut": "Sign out",
+    "notFoundTitle": "This page does not exist",
+    "notFoundBody": "The address may be old or mistyped.",
+    "goHome": "Go to the start page",
+    "all": "All",
+    "none": "None",
+    "viewerOnly": "Your role can only read. An analyst or the owner can change this.",
+    "ownerOnly": "Only the owner can change this.",
+    "period": "{first} to {last}"
+  },
+  "nav": {
+    "label": "Main menu",
+    "open": "Open the menu",
+    "skip": "Skip to the content",
+    "groupNow": "Now",
+    "groupCredit": "Credit",
+    "groupProof": "Proof",
+    "groupData": "Data",
+    "login": "Sign in",
+    "live": "Live",
+    "overview": "Overview",
+    "attribution": "Attribution",
+    "journeys": "Journeys",
+    "campaigns": "Campaigns",
+    "experiments": "Experiments",
+    "newExperiment": "Plan an experiment",
+    "budget": "Budget",
+    "health": "Data health",
+    "ask": "Ask",
+    "settings": "Settings",
+    "shop": "Demo shop",
+    "thanks": "Your order"
+  },
+  "roles": {
+    "owner": "Owner",
+    "analyst": "Analyst",
+    "viewer": "Viewer"
+  },
+  "shell": {
+    "simulated": "Simulated data",
+    "simulatedHint": "This shop and its customers are simulated. That is why the true effect of every channel is known here.",
+    "openShop": "Visit the demo shop",
+    "openShopHint": "Buy something and follow your own journey",
+    "switchShop": "Switch shop",
+    "user": "Account of {name}"
+  },
+  "clock": {
+    "label": "Clock of the demo market",
+    "hint": "Simulated time. It runs {speed} times faster than real time while a dashboard is open.",
+    "liveHint": "Gulf Standard Time",
+    "pause": "Pause the clock",
+    "run": "Run the clock",
+    "paused": "Paused",
+    "skip": "Skip ahead",
+    "skipDay": "Skip a day",
+    "skipWeek": "Skip a week",
+    "pauseShort": "Pause",
+    "runShort": "Run",
+    "dayShort": "1 day",
+    "weekShort": "1 week",
+    "moving": "The market is living through the skipped time",
+    "movingShort": "Moving",
+    "moved": "It is now {date}",
+    "movedBody": "New visits, orders and spend are counted.",
+    "day": "Day {day} of {last}"
+  },
+  "filters": {
+    "period": "Period",
+    "days": "{count, plural, one {Last # day} other {Last # days}}",
+    "daysShort": "{count, plural, one {# day} other {# days}}",
+    "custom": "Dates",
+    "from": "From",
+    "to": "To",
+    "apply": "Show these days",
+    "badDates": "The first day must come before the last day.",
+    "tooLong": "A report covers at most {days} days.",
+    "yesterday": "Reports end yesterday, because today is not complete.",
+    "model": "Credit model"
+  },
+  "models": {
+    "pick": "Credit model",
+    "group": {
+      "rules": "Fixed rules",
+      "learned": "Learned from journeys",
+      "tested": "Corrected by experiments"
+    },
+    "name": {
+      "first_touch": "First touch",
+      "last_touch": "Last touch",
+      "last_non_direct": "Last non-direct",
+      "linear": "Linear",
+      "position": "Position",
+      "time_decay": "Time decay",
+      "markov": "Markov",
+      "shapley": "Shapley",
+      "calibrated": "Calibrated"
+    },
+    "how": {
+      "first_touch": "First touch gives the whole order to the first visit. It likes channels that find new people and ignores everything after.",
+      "last_touch": "Last touch gives the whole order to the last visit. Most ad reports start here. It rewards whoever stands at the door.",
+      "last_non_direct": "Last non-direct works like last touch, but skips visits where people typed the address themselves.",
+      "linear": "Linear gives every visit the same share. Nobody is forgotten, and nobody is judged.",
+      "position": "Position gives 40% to the first visit, 40% to the last, and shares the rest between them.",
+      "time_decay": "Time decay gives more to later visits. A visit seven days before the order counts half as much.",
+      "markov": "Markov removes one channel at a time from all recorded paths and asks how many orders would be lost.",
+      "shapley": "Shapley compares journeys with and without each visit and shares the order by what each visit added.",
+      "calibrated": "Calibrated starts with Shapley and corrects each channel by what an experiment measured when its ads were switched off."
+    },
+    "short": {
+      "first_touch": "All to the first visit",
+      "last_touch": "All to the last visit",
+      "last_non_direct": "Last visit that was not direct",
+      "linear": "Equal shares",
+      "position": "40% first, 40% last",
+      "time_decay": "More to later visits",
+      "markov": "What is lost without a channel",
+      "shapley": "What each visit added",
+      "calibrated": "Shapley, corrected by experiments"
+    }
+  },
+  "credit": {
+    "order": "Order",
+    "rest": "No ad needed",
+    "restHint": "Would have been bought anyway",
+    "device": "Device {number}",
+    "over": "{channel} counts {factor} here, because most people it reaches never click. That holds on average over many orders, so one order can show more credit than it is worth."
+  },
+  "channels": {
+    "meta_prospecting": "Meta prospecting",
+    "meta_retargeting": "Meta retargeting",
+    "google_brand": "Google brand search",
+    "google_generic": "Google non-brand",
+    "tiktok": "TikTok",
+    "snapchat": "Snapchat",
+    "influencers": "Influencers",
+    "email": "Email",
+    "whatsapp": "WhatsApp",
+    "organic_search": "Organic search",
+    "ai_assistants": "AI assistants",
+    "organic_social": "Organic social",
+    "referral": "Referral",
+    "other_paid": "Other paid",
+    "direct": "Direct",
+    "unattributed": "No journey",
+    "baseline": "No ad needed"
+  },
+  "regions": {
+    "dubai": "Dubai",
+    "abu_dhabi": "Abu Dhabi",
+    "sharjah": "Sharjah",
+    "al_ain": "Al Ain",
+    "ajman": "Ajman",
+    "ras_al_khaimah": "Ras Al Khaimah",
+    "riyadh": "Riyadh",
+    "jeddah": "Jeddah",
+    "dammam": "Dammam",
+    "madinah": "Madinah",
+    "kuwait_city": "Kuwait City",
+    "doha": "Doha",
+    "manama": "Manama",
+    "muscat": "Muscat"
+  },
+  "regionsMap": {
+    "label": "Regions of the Gulf, as a schematic map",
+    "paused": "Ads paused",
+    "control": "Ads keep running",
+    "controlShare": "Ads keep running, with the share in the comparison"
+  },
+  "charts": {
+    "view": "Show as",
+    "chart": "Chart",
+    "table": "Table",
+    "day": "Day",
+    "week": "Week",
+    "hour": "Hour",
+    "channel": "Channel"
+  },
+  "evidence": {
+    "measured": "Measured by experiment, with the 90% range",
+    "truth": "True effect, known only in a simulation",
+    "click": "Click model (Shapley)",
+    "claim": "What the platform claims",
+    "range": "{low} to {high}",
+    "axis": "Revenue per unit of spend",
+    "plot": "Return on ad spend by source"
+  },
+  "river": {
+    "label": "Visits of the last hour on one side, the newest orders on the other",
+    "channels": "Channels",
+    "orders": "Newest orders",
+    "visits": "visits"
+  },
+  "errors": {
+    "NETWORK": "The server does not answer. Check your connection and try again.",
+    "UNKNOWN": "Something went wrong on our side. Try again.",
+    "INTERNAL_ERROR": "Something went wrong on our side. Try again.",
+    "VALIDATION_ERROR": "Check the fields: one of them has a value that is not allowed.",
+    "FORBIDDEN": "Your role does not allow this.",
+    "NOT_FOUND": "This does not exist any more.",
+    "RATE_LIMITED": "Too many requests. Try again in {seconds, plural, one {# second} other {# seconds}}.",
+    "PAYLOAD_TOO_LARGE": "This file is too large. The limit is 3 MB.",
+    "BAD_PERIOD": "These dates do not work. The first day must come before the last, at most 400 days apart.",
+    "BAD_SEARCH": "The search contains characters that cannot be used.",
+    "UNKNOWN_MODEL": "This model does not exist.",
+    "UNKNOWN_CHANNEL": "There is not enough spend on this channel to plan with it.",
+    "UNKNOWN_REGION": "The shop does not deliver there.",
+    "DEMO_ONLY": "This is switched off in the demo shop.",
+    "NOT_A_DEMO": "Only the demo shop has a clock that can be moved.",
+    "DEMO_END": "The demo market ends here. Its database has to be filled again to start over.",
+    "ALREADY_MOVING": "The clock is being moved right now.",
+    "ALREADY_TRAINING": "The models are being trained right now.",
+    "ANOTHER_TEST": "Another experiment is running or ended less than a week ago. Two at once would disturb each other.",
+    "NOT_ENOUGH_HISTORY": "The shop needs more weeks of orders before this can be calculated.",
+    "ALREADY_STARTED": "This experiment has already started.",
+    "NOT_STARTED": "This experiment has not started yet.",
+    "NOT_RUNNING": "Only a running experiment can be stopped.",
+    "TOO_EARLY": "A result needs at least seven whole days of the test.",
+    "NOT_FINISHED": "Wait for the end of the experiment. Early results still change.",
+    "NO_RESULT": "This experiment has no result that could correct the credit.",
+    "SHOP_CLOSED": "The demo shop is being set up. Try again in a minute.",
+    "TOO_MANY_KEYS": "There are already as many keys as allowed. Revoke one first.",
+    "ALREADY_CONNECTED": "This ad account is already connected.",
+    "ALREADY_SYNCING": "This account is being read right now.",
+    "META_TOKEN": "Meta does not accept this token. Create a new one and try again.",
+    "META_PERMISSION": "This token may not read the ad account.",
+    "META_ERROR": "Meta did not answer as expected. Try again later.",
+    "CURRENCY": "The currency of the account cannot be converted to the currency of the shop.",
+    "NO_HEADER": "The first lines have no column names that are known. The file needs a day, a campaign and a cost column.",
+    "BAD_CSV": "This file is not a readable CSV file.",
+    "TOO_MANY_ROWS": "The file has too many lines. Split it by month.",
+    "NOTHING_TO_IMPORT": "No line of the file could be used.",
+    "NO_IDENTIFIER": "Enter an email address, a phone number or a customer number.",
+    "EMPTY_QUESTION": "Write a question first.",
+    "USER_NOT_FOUND": "There is no account with this email address. The person has to register first.",
+    "ALREADY_MEMBER": "This person is already a member.",
+    "LAST_OWNER": "A shop needs at least one owner.",
+    "EMAIL_TAKEN": "There is already an account with this email address.",
+    "INVALID_CREDENTIALS": "Email or password is wrong.",
+    "TOKEN_INVALID": "Your session has ended. Sign in again."
+  },
+  "alerts": {
+    "title": "Alerts",
+    "bell": "{count, plural, =0 {Alerts, none unread} one {Alerts, # unread} other {Alerts, # unread}}",
+    "unread": "Unread",
+    "markRead": "Mark as read",
+    "markAllRead": "Mark all as read",
+    "empty": "No alerts",
+    "emptyBody": "Nisba watches spend, return, bots and missing data. You will see it here when something is wrong.",
+    "show": "Look at it",
+    "severity": {
+      "critical": "Act now",
+      "warning": "Check"
+    },
+    "open": {
+      "tracking_gap": "Open data health",
+      "spend_spike": "Open campaigns",
+      "roas_drop": "Open campaigns",
+      "bot_traffic": "Open campaigns",
+      "utm_missing": "Open data health"
+    },
+    "tracking_gap": {
+      "title": "Visits stopped arriving",
+      "body": "{hours, plural, one {In the last hour} other {In the last # hours}}: {visits} visits instead of about {usual}, while {orders, plural, =0 {no order} one {# order} other {# orders}} came in. The snippet may be missing on a page."
+    },
+    "spend_spike": {
+      "title": "{subject}: spend jumped",
+      "body": "{spend} in {hours, plural, one {# hour} other {# hours}}. {usual} is usual for that time."
+    },
+    "roas_drop": {
+      "title": "{subject}: return fell",
+      "body": "ROAS is {roas}. It was {usual} before."
+    },
+    "bot_traffic": {
+      "title": "{subject}: visits that look like bots",
+      "body": "{visits} visits instead of {usual}. Only {rate} of them looked at anything."
+    },
+    "utm_missing": {
+      "title": "Ad links without campaign tags",
+      "body": "{visits, plural, one {# paid visit has} other {# paid visits have}} no campaign name, {share} of all paid visits."
+    }
+  },
+  "order": {
+    "loading": "Order",
+    "new": "First order",
+    "returning": "{count, plural, =0 {Returning customer} one {# earlier order} other {# earlier orders}}",
+    "devices": "{count, plural, one {# device} other {# devices}}",
+    "refunded": "{amount} refunded",
+    "noConsent": "No consent to tracking",
+    "credit": "Credit by model",
+    "visits": "Visits before the order",
+    "visitsNote": "What every model gives to every visit, in the currency of the shop.",
+    "visit": "Visit",
+    "sum": "Every click model shares out exactly {total}. The calibrated model may share out less or more, because experiments changed what a channel is worth.",
+    "emptyTitle": "No visits are known for this order",
+    "emptyBody": "No visit in the 30 days before could be connected to this customer. The order counts as \"No journey\".",
+    "emptyConsent": "The customer did not agree to tracking, so nothing was recorded. The order still counts in the total."
+  },
+  "live": {
+    "live": "Live",
+    "liveHint": "Connected. Changes appear by themselves.",
+    "connecting": "Connecting",
+    "connectingHint": "Connecting to the server",
+    "offline": "Not connected",
+    "offlineHint": "The connection is down. It will be tried again by itself.",
+    "title": "Live",
+    "subtitle": "Visits arrive on one side, orders leave on the other. The ribbon shows which channel gets most of the credit.",
+    "today": "Today, against yesterday at the same time",
+    "revenue": "Revenue",
+    "orders": "Orders",
+    "visits": "Visits",
+    "spend": "Ad spend",
+    "yesterday": "{value} yesterday",
+    "river": "Credit river",
+    "riverNote": "Dots are visits of the last hour. A ribbon is as wide as the order is worth.",
+    "newest": "Newest orders",
+    "newestNote": "The channel with most of the credit is ringed in gold.",
+    "path": "Visits before it",
+    "time": "Time",
+    "region": "Region",
+    "amount": "Amount",
+    "first": "New",
+    "channels": "Visits in the last hour",
+    "quiet": "No visits in the last hour",
+    "clockTitle": "The market runs on its own clock",
+    "clockBody": "While a dashboard is open, an hour passes every minute. Skip ahead to see a day or a week of orders arrive.",
+    "emptyTitle": "Nothing has arrived yet",
+    "emptyBody": "Put the snippet on your shop and send orders from your server. The first visit appears here within seconds.",
+    "emptyAction": "Set up tracking"
+  },
+  "login": {
+    "demoTitle": "Look around in the demo shop",
+    "demoBody": "Sidra & Salt sells bath and home fragrance in six Gulf countries. The shop, its customers and its ads are simulated, so the true effect of every channel is known. Choose a role.",
+    "demoPassword": "All three accounts use the password <password></password>.",
+    "seeding": "The demo data is being written: {percent}%. Signing in works when it is done.",
+    "mode": "Sign in or register",
+    "title": "Your own shop",
+    "subtitle": "Sign in with the account you registered.",
+    "registerTitle": "Set up your own shop",
+    "registerSubtitle": "It starts empty. You get a snippet and keys to send your own visits and orders.",
+    "name": "Your name",
+    "workspace": "Name of the shop",
+    "workspaceHint": "You can change it later.",
+    "email": "Email",
+    "password": "Password",
+    "passwordHint": "At least 8 characters, with a letter and a number.",
+    "submit": "Sign in",
+    "register": "Create an account"
+  },
+  "demo": {
+    "owner": {
+      "title": "Owner",
+      "body": "Everything, with keys, members and settings"
+    },
+    "analyst": {
+      "title": "Analyst",
+      "body": "Runs experiments, plans budgets, moves the clock"
+    },
+    "viewer": {
+      "title": "Viewer",
+      "body": "Reads every report and changes nothing"
+    }
+  },
+  "setup": {
+    "done": "Done",
+    "visits": {
+      "title": "Put the snippet on your shop",
+      "body": "One line of HTML. It records visits after the visitor agrees."
+    },
+    "orders": {
+      "title": "Send orders from your server",
+      "body": "Signed with a secret key, so nobody can invent an order."
+    },
+    "spend": {
+      "title": "Bring in the ad spend",
+      "body": "Connect a Meta ad account or import CSV files from any platform."
+    }
+  },
+  "overview": {
+    "title": "Overview",
+    "intro": "What the ads of a period cost and what they brought.",
+    "subtitle": "{period}, compared with {previous}.",
+    "before": "before: {value}",
+    "emptyTitle": "Here you will see what your ads bring",
+    "emptyBody": "Return on ad spend, a forecast that counts late orders, and why the numbers moved. Three steps fill this page.",
+    "kpi": {
+      "roas": {
+        "label": "Return on ad spend (ROAS)",
+        "hint": "Revenue that the chosen model credits to ads, divided by ad spend"
+      },
+      "revenue": {
+        "label": "Revenue of the shop",
+        "hint": "All orders after refunds, with and without ads"
+      },
+      "spend": {
+        "label": "Ad spend",
+        "hint": "Cost of all paid channels"
+      },
+      "orders": {
+        "label": "Orders",
+        "hint": "All orders of the shop"
+      },
+      "costPerNewOrder": {
+        "label": "Ad spend per new customer",
+        "hint": "Ad spend divided by first orders"
+      },
+      "orderValue": {
+        "label": "Average order",
+        "hint": "Revenue divided by orders"
+      },
+      "mer": {
+        "label": "All revenue per unit of spend",
+        "hint": "Revenue of the shop divided by ad spend, without any model"
+      },
+      "refunds": {
+        "label": "Refunds",
+        "hint": "Money returned to customers"
+      }
+    },
+    "days": {
+      "title": "Spend and what it brought, per day",
+      "note": "In {currency}. Credit is counted on the day of the order.",
+      "revenue": "Revenue of the shop",
+      "credited": "Credited to ads",
+      "spend": "Ad spend"
+    },
+    "forecast": {
+      "title": "When late orders have arrived",
+      "note": "People buy days after they see an ad, so recent days look worse than they are.",
+      "mature": "Expected ROAS",
+      "now": "So far",
+      "range": "Range in 8 of 10 cases",
+      "rangeValue": "{low} to {high}",
+      "arrived": "Revenue that has arrived",
+      "target": "Target",
+      "basis": "Here an order counts on the day of the visit that earned it. That is why \"so far\" differs from the ROAS at the top, which counts orders on the day they came in.",
+      "none": "There is no spend in this period to judge."
+    },
+    "claims": {
+      "title": "What platforms claim",
+      "note": "Each ad platform counts every order it touched. Several count the same order.",
+      "more": "Together the platforms claim {times} times as many orders as the shop sold.",
+      "less": "Together the platforms claim {share} of all orders.",
+      "orders": "Orders",
+      "revenue": "Revenue",
+      "platforms": "Claimed by platforms",
+      "sold": "Sold in total",
+      "credited": "Credited to ads here",
+      "link": "Compare channel by channel"
+    },
+    "explain": {
+      "title": "Why ROAS changed",
+      "note": "From the period before to this one.",
+      "up": "It rose against the period before. These are the causes, and they add up exactly.",
+      "down": "It fell against the period before. These are the causes, and they add up exactly.",
+      "before": "Before",
+      "after": "Now",
+      "budgetMix": "Budget mix",
+      "conversionRate": "Orders per visit",
+      "orderValue": "Order value",
+      "clickPrice": "Price of a click",
+      "other": "Channels on or off",
+      "total": "Total",
+      "movers": "Channels that moved it most",
+      "none": "There is no earlier period to compare with."
+    },
+    "curves": {
+      "title": "How fast orders arrive",
+      "note": "Share of the final revenue by days since the visit.",
+      "noteWeek": "After a week, {late} of the revenue is still to come.",
+      "after": "{count, plural, =0 {Day of the visit} one {# day after the visit} other {# days after the visit}}",
+      "daysAfter": "Days after",
+      "all": "All channels",
+      "axis": "Days since the visit",
+      "none": "There are not enough orders yet to see a pattern."
+    },
+    "backtest": {
+      "title": "Was the forecast right before?",
+      "note": "The same forecast, made for seven past days at a time, next to what really came.",
+      "result": "The forecast missed by {predicted} on average. Reading the number as it stood missed by {naive}.",
+      "actual": "What came in the end",
+      "predicted": "Forecast at the time",
+      "naive": "Number at the time",
+      "until": "Seven days until {date}",
+      "none": "Not enough complete weeks yet."
+    }
+  },
+  "attribution": {
+    "title": "Attribution",
+    "subtitle": "The same orders, split by nine models. In this simulated shop the true effect of every channel is known, so each model can be graded.",
+    "subtitleReal": "The same orders, split by nine models. No report can prove which one is right. An experiment can.",
+    "scope": {
+      "label": "Days to compare",
+      "graded": "Days with a known truth",
+      "period": "Period in the header",
+      "unknown": "The truth is known from {first} to {last}. For other days the models can be compared, but not graded."
+    },
+    "verdict": {
+      "title": "Eight click models agree with each other, and are wrong together.",
+      "titleReal": "Eight click models agree with each other. That does not make them right.",
+      "agree": "agree with each other",
+      "agreeHint": "on average, for any two click models",
+      "right": "in the right place",
+      "rightValue": "{low} to {high}",
+      "rightHint": "of revenue, for the worst and the best of the eight",
+      "calibrated": "with experiments",
+      "calibratedHint": "{count, plural, =0 {no channel has been corrected yet} one {# channel corrected by what a test measured} other {# channels corrected by what a test measured}}",
+      "why": "Why they fail in the same way",
+      "whyBody": "All eight read the same clicks. Someone who watches a TikTok ad and searches for the shop a day later leaves one click: brand search. Every click model gives the order to brand search. Only switching TikTok off for a while shows which orders go missing."
+    },
+    "tracks": {
+      "title": "Revenue per channel, by every source",
+      "note": "In {currency}. Each thin line is one click model. Where they stand together but far from the diamond, they share a mistake.",
+      "noteReal": "In {currency}. Each thin line is one click model.",
+      "clicks": "Eight click models",
+      "calibrated": "Calibrated model",
+      "truth": "What the channel really caused",
+      "claim": "What the platform claims",
+      "range": "{low} to {high}"
+    },
+    "ranking": {
+      "title": "Revenue in the right place",
+      "note": "Share of revenue that a model gives to what really caused it. Point at a model to find its lines.",
+      "model": "Model",
+      "accuracy": "In the right place",
+      "hidden": "Grades need the truth, and only a simulated market knows it. Choose the days with a known truth.",
+      "real": "A real shop cannot grade its models: nobody knows the truth. Experiments are the way to check a channel."
+    },
+    "map": {
+      "title": "The same mistake, eight times",
+      "titleReal": "Every model in numbers",
+      "note": {
+        "error": "Percentage points of all revenue that a model gives too much (+) or too little (−).",
+        "share": "Share of all revenue that a model gives to a channel.",
+        "money": "Revenue that a model gives to a channel."
+      },
+      "view": "Numbers",
+      "error": "Error",
+      "share": "Share",
+      "money": "Amount",
+      "rest": "Without marketing",
+      "restHint": "Organic, direct, and orders that no ad or message caused",
+      "truth": "Truth",
+      "tested": "Tested",
+      "over": "Too much",
+      "under": "Too little"
+    },
+    "proof": {
+      "title": "What experiments changed",
+      "note": "The calibrated model multiplies Shapley credit by these factors.",
+      "factor": "{factor} of its click credit",
+      "range": "90% range: {low} to {high}",
+      "open": "Open the experiment for {channel}",
+      "untested": "Not tested yet",
+      "untestedNote": "These channels keep their click credit, right or wrong.",
+      "plan": "Plan an experiment"
+    },
+    "training": {
+      "title": "What the learned models know",
+      "note": "Markov and Shapley learn from the journeys of this shop, with and without an order at the end.",
+      "trained": "Last trained",
+      "window": "Days used",
+      "journeys": "Journeys",
+      "journeysValue": "{journeys}, of which {orders} ended with an order",
+      "order": "Markov memory",
+      "orderValue": "{count, plural, one {the last visit} other {the last # visits}}",
+      "auc": "Shapley tells buyers apart",
+      "aucValue": "{value} (0.5 is guessing, 1 is perfect)",
+      "seconds": "Time needed",
+      "secondsValue": "{count, plural, one {# second} other {# seconds}}",
+      "again": "Train again",
+      "running": "Training",
+      "done": "The models have been trained again",
+      "doneBody": "Every credit on every page is new.",
+      "none": "Nothing has been trained yet. Markov and Shapley need at least some weeks of journeys.",
+      "auto": "The models also train by themselves once a day.",
+      "autoDemo": "In the demo the models also train at the end of every simulated week."
+    },
+    "emptyTitle": "Nine models will be compared here",
+    "emptyBody": "As soon as visits and orders arrive, every order is split by every model at the same time. Three steps fill this page."
+  },
+  "journeys": {
+    "pathOf": "Visits before the order: {path}",
+    "title": "Journeys",
+    "subtitle": "What people did in the 30 days before they bought. Visits on several devices are joined when the same person signs in or orders on both.",
+    "several": "needed more than one visit",
+    "severalHint": "Orders by the number of visits before them.",
+    "week": "bought a week or more after their first visit",
+    "weekHint": "Orders by the days since the first visit. Reports that look back 7 days lose these first visits.",
+    "decideTitle": "How long people take to decide",
+    "decideNote": "{count, plural, one {# order} other {# orders}} with at least one known visit, {period}.",
+    "orMore": "{count} or more",
+    "rolesFoot": "{channel} opened {first} of these journeys and closed {last}. Last touch pays it only for the second number.",
+    "then": ", then ",
+    "visitsTitle": "Visits before buying",
+    "daysTitle": "Days before buying",
+    "visitsHead": "Visits",
+    "daysHead": "Days",
+    "ordersHead": "Orders",
+    "revenueHead": "Revenue",
+    "shareHead": "Share",
+    "bucketDays": {
+      "0-1": "Same day",
+      "1-3": "1 to 3",
+      "3-7": "3 to 7",
+      "7-14": "7 to 14",
+      "14-21": "14 to 21",
+      "21+": "Over 21"
+    },
+    "rolesTitle": "Who opens and who closes",
+    "rolesNote": "In journeys with two or more visits: how often a channel came first, and how often it came last.",
+    "first": "Came first",
+    "middle": "In between",
+    "last": "Came last",
+    "alone": "Only visit",
+    "pathsTitle": "Most common paths",
+    "pathsNote": "Repeated visits through the same channel are shown once.",
+    "path": "Path",
+    "average": "{visits} visits in {days} days",
+    "showAll": "{count, plural, one {Show one more path} other {Show # more paths}}",
+    "showLess": "Show fewer",
+    "listTitle": "Orders",
+    "listNote": "Open an order to see its visits and what every model makes of them.",
+    "search": "Order number",
+    "anyChannel": "Any channel",
+    "channelFilter": "Visited through",
+    "when": "Time",
+    "order": "Order",
+    "region": "Region",
+    "amount": "Amount",
+    "noMatch": "No order fits",
+    "noMatchBody": "Try another number, another channel or a longer period.",
+    "page": "{from} to {to} of {total}",
+    "previous": "Previous page",
+    "next": "Next page",
+    "emptyTitle": "No orders with a journey in these days",
+    "emptyBody": "Journeys appear when visits and orders arrive from your shop. Choose a longer period, or check the data."
+  },
+  "experiments": {
+    "title": "Experiments",
+    "subtitle": "Switch a channel off in some regions for a few weeks. The orders that go missing there are its real effect.",
+    "plan": "Plan an experiment",
+    "status": {
+      "draft": "Draft",
+      "running": "Running",
+      "done": "Finished",
+      "stopped": "Stopped early"
+    },
+    "found": {
+      "title": "What the tests measured",
+      "note": "Return on ad spend (ROAS) from finished tests, next to what reports say about the same channel."
+    },
+    "now": {
+      "title": "Running now",
+      "day": "Day {day} of {total}",
+      "ends": "Ads come back on {date}",
+      "starts": "Starts on {date}",
+      "open": "Open the test"
+    },
+    "list": {
+      "title": "All tests",
+      "name": "Test",
+      "period": "Period",
+      "regions": "Regions",
+      "regionCount": "{count, plural, one {# region} other {# regions}}",
+      "measured": "Measured ROAS",
+      "used": "Used in the credit",
+      "noDates": "Not started",
+      "noResult": "No result yet"
+    },
+    "how": {
+      "title": "How a test works",
+      "off": "Pause",
+      "offBody": "The ads of one channel stop in a few regions. Everywhere else they go on.",
+      "expect": "Expect",
+      "expectBody": "The other regions show what the paused ones would have sold on the same days.",
+      "count": "Count",
+      "countBody": "Expected minus actual is the revenue that the ads had brought. Divided by the saved spend, it is the true ROAS."
+    },
+    "emptyTitle": "Find out what a channel really brings",
+    "emptyBody": "A test needs at least 14 days of orders with a region before it, and planning one needs about 8 weeks. Until then, orders from your server fill the history.",
+    "emptyAction": "Send orders",
+    "create": {
+      "title": "Plan an experiment",
+      "subtitle": "Choose a channel and a length. Nisba looks for the regions that can prove the smallest effect at the lowest cost.",
+      "channel": "Which channel should prove itself?",
+      "channelNote": "The wider the gap between the two numbers, the more a test is worth. ROAS of the last 28 days.",
+      "click": "Clicks {value}",
+      "claim": "Platform {value}",
+      "noClaim": "No platform claim",
+      "tested": "Tested",
+      "weeks": "For how long?",
+      "weeksNote": "Longer tests find smaller effects and cost more sales.",
+      "weeksValue": "{count, plural, one {# week} other {# weeks}}",
+      "regions": "Where should the ads stop?",
+      "regionsNote": "The best groups of regions for this channel, sharpest first.",
+      "option": "Group {number}",
+      "sharpest": "Sharpest",
+      "smallest": "Finds a change of sales from",
+      "roas": "Finds a ROAS from",
+      "risk": "Normal sales there",
+      "saved": "Ad spend saved",
+      "share": "Share of all sales",
+      "enough": "Sharp enough to check the claim of the platform ({claim}).",
+      "blunt": "Not sharp enough: even a true ROAS of {claim}, as the platform claims, could go unseen. Try more weeks.",
+      "words": "What do you want to find out?",
+      "name": "Name",
+      "defaultName": "What does {channel} really bring?",
+      "hypothesis": "What you expect, and why",
+      "hypothesisHint": "Written down before the test, it keeps the reading honest.",
+      "summary": "Your test",
+      "from": "Ads stop on",
+      "until": "Ads come back on",
+      "ifToday": "If it starts today, the first day without ads is tomorrow.",
+      "blocked": "\"{name}\" is in the way: two tests at once would disturb each other. Save this one as a draft and start it from {date}.",
+      "draft": "Save as draft",
+      "start": "Save and start",
+      "noPlan": "No plan is possible yet",
+      "noPlanBody": "Planning compares the regions over the last weeks. It needs the length of the test plus 28 days of orders with a region. Try fewer weeks, or come back later.",
+      "searching": "Comparing groups of regions"
+    },
+    "detail": {
+      "back": "All experiments",
+      "verdict": "Result",
+      "soFar": "Reading after {days} of {total} days",
+      "soFarNote": "Early results still change.",
+      "effect": "{unit} spent on {channel} brings {result} in revenue.",
+      "unclear": "Switching {channel} off changed nothing that can be measured.",
+      "drop": "Without its ads, sales in these regions were {lift} lower than expected.",
+      "noise": "Sales without its ads stayed within their usual ups and downs.",
+      "platformOut": "The platform claims {claim}. The test rules that out.",
+      "platformIn": "The platform claims {claim}. The test does not rule that out.",
+      "modelLow": "The click model says {model}, which is too little.",
+      "modelHigh": "The click model says {model}, which is too much.",
+      "modelIn": "The click model says {model}, which fits the test.",
+      "truth": "In this simulated market the true value is {truth}.",
+      "roas": "ROAS by source",
+      "range": "90% range: {low} to {high}",
+      "chart": "Sales in the paused regions",
+      "chartNote": "Revenue per day in {currency}. \"Expected\" is a mix of the other regions that followed these ones closely before the test.",
+      "actual": "Actual",
+      "expected": "Expected",
+      "difference": "Difference",
+      "pause": "No ads",
+      "cooldown": "Echo",
+      "gaps": "Days on which another test was running are left out.",
+      "echo": "Echo: the week after the test, in which the missing ads are still felt.",
+      "added": "The difference, added up",
+      "addedNote": "Actual minus expected since the ads stopped. If the channel did nothing, the line would stay near zero.",
+      "map": "Where the ads stopped",
+      "mapNote": "The percentages show how much each other region counts in the expectation.",
+      "numbers": "In numbers",
+      "missing": "Missing revenue",
+      "saved": "Ad spend saved",
+      "lift": "Change of sales",
+      "liftValue": "{lift} ({low} to {high})",
+      "chance": "Chance of such a drop without any effect",
+      "fit": "Usual miss of the expectation, per day",
+      "testDays": "Days without ads",
+      "testDaysValue": "{test} + {after, plural, =0 {no echo yet} one {# day of echo} other {# days of echo}}",
+      "preDays": "Days compared before",
+      "placebos": "Did other regions move as much?",
+      "placebosNote": "Every region that kept its ads, on the same days. The paused regions should stand apart.",
+      "paused": "Paused regions",
+      "apply": {
+        "title": "Use this in the credit",
+        "body": "The calibrated model will multiply the click credit of {channel} by {factor}. Reports and budgets change at once.",
+        "soft": "The result is unclear, so the factor stays close to what clicks say.",
+        "action": "Use in the credit",
+        "done": "The credit of {channel} now follows this test",
+        "used": "Used in the credit",
+        "usedBody": "The calibrated model multiplies the click credit of {channel} by {factor}, as this test measured.",
+        "stop": "Stop using it",
+        "stopTitle": "Go back to click credit for {channel}?",
+        "stopBody": "The result stays here and can be used again at any time.",
+        "stopped": "{channel} is back on click credit",
+        "wait": "The result can be used when the test has ended on {date}."
+      },
+      "start": {
+        "action": "Start",
+        "title": "Start the test tomorrow?",
+        "body": "The ads of {channel} stop in {regions} from {first} and come back on {last}.",
+        "demo": "In this demo the ads really stop in the simulated market.",
+        "real": "Nisba does not touch your ad accounts. Pause the ads there tonight, and switch them on again when the test ends.",
+        "done": "The test starts tomorrow"
+      },
+      "stop": {
+        "action": "Stop",
+        "title": "Stop the test tonight?",
+        "body": "A shorter test finds less. With at least 7 whole days there is still a result.",
+        "done": "The test has been stopped"
+      },
+      "remove": {
+        "action": "Delete",
+        "title": "Delete this draft?",
+        "body": "The plan is gone for good. Finished tests cannot be deleted.",
+        "done": "The draft has been deleted"
+      },
+      "read": {
+        "action": "Read again",
+        "done": "The result has been calculated again"
+      },
+      "draftTitle": "Ready to start",
+      "draftBody": "The first day without ads is the day after you start.",
+      "scheduledTitle": "The ads stop on {date}",
+      "scheduledBody": "A first reading is possible after 7 whole days.",
+      "earlyTitle": "Too early to read",
+      "earlyBody": "{day} of {total} days have passed. A first reading is possible after 7 whole days.",
+      "noneTitle": "This test has no result",
+      "noneBody": "It was stopped before 7 whole days had passed.",
+      "readable": "Enough days have passed for a first reading."
+    }
+  },
+  "budget": {
+    "title": "Budget",
+    "subtitle": "How the same money would be split if the chosen model is right, and what the experiments say about that plan.",
+    "emptyTitle": "A plan needs a few weeks of spend and orders",
+    "emptyBody": "Nisba learns from the ups and downs of your daily spend how much more revenue more money brings on each channel. Then it can divide a total over the channels and say how sure it is.",
+    "plan": {
+      "title": "Best split under {model, select, calibrated {the calibrated model} other {{name}}}",
+      "note": "From {period}: how revenue followed spend on each channel.",
+      "total": "Total a day",
+      "same": "as much as today",
+      "against": "{change} against today",
+      "reset": "Back to today",
+      "channel": "Channel",
+      "today": "Today",
+      "plan": "Plan",
+      "change": "Change",
+      "next": "Next {unit} brings",
+      "nextFromTo": "from {from} to {to}",
+      "tested": "Tested",
+      "untested": "Not tested",
+      "testedHint": "An experiment has measured this channel. The calibrated model uses the result.",
+      "untestedHint": "No experiment has checked this channel. Its numbers rest on clicks alone.",
+      "moved": "{amount} a day changes its place.",
+      "nothing": "This is the same as today.",
+      "copy": "Copy the plan",
+      "copied": "The plan is on the clipboard.",
+      "table": "The plan by channel"
+    },
+    "limits": {
+      "open": "Limits for {channel}",
+      "title": "How far may this channel move?",
+      "note": "In percent of today’s budget. Usually a channel may halve or grow by 80%, because the shop has rarely spent less or more than that.",
+      "low": "At least",
+      "high": "At most",
+      "amount": "{amount} a day",
+      "keep": "Keep today’s budget",
+      "usual": "Usual limits",
+      "changed": "Limits changed"
+    },
+    "worth": {
+      "title": "What this plan is worth",
+      "promised": "{model} promises",
+      "judged": "Experiments expect",
+      "perDay": "a day",
+      "range": "80% range: {low} to {high}",
+      "chance": "Chance that it beats today’s split",
+      "likely": "Probably better",
+      "open": "Could go either way",
+      "unlikely": "Probably worse",
+      "whyTested": "This model already contains what the experiments measured, so its promise is also their judgement. {open, plural, =0 {Every channel has been tested.} one {# channel has not been tested, which makes the range wide.} other {# channels have not been tested, which makes the range wide.}}",
+      "whyWorse": "The model counts clicks. Experiments measured what the ads cause, and by that measure this plan loses money.",
+      "whyLess": "The model counts clicks. Experiments measured what the ads cause, and they expect less than it promises.",
+      "whyMore": "The model counts clicks. Experiments measured what the ads cause, and here they expect no less than it promises.",
+      "unchecked": "No experiment has corrected a channel yet, so nothing can judge this plan. The range only shows how unsure the curves are.",
+      "planTest": "Plan an experiment",
+      "figure": "Extra revenue a day: promise, judgement and its range",
+      "expected": "The curves expect"
+    },
+    "use": {
+      "open": "Use these budgets",
+      "title": "Use these budgets from tomorrow?",
+      "body": "The simulated ad platforms spend these amounts from tomorrow on. Everybody who uses this demo shop sees the effect.",
+      "worse": "The experiments expect this plan to lose money.",
+      "confirm": "Use them",
+      "done": "The new budgets start on {date}.",
+      "real": "Set these budgets in your ad platforms. Nisba reads the new spend and shows what it brings."
+    },
+    "race": {
+      "title": "The next 28 days, lived twice",
+      "note": "The simulated market runs once with today’s budgets and once with the plan, with the same buyers and the same luck.",
+      "run": "Live through 28 days",
+      "ask": "The dashed line is the promise. Run the market to see what really happens.",
+      "running": "The market is running",
+      "earned": "Really earned",
+      "promised": "Promised",
+      "today": "Today’s budgets",
+      "start": "Start",
+      "week": "Week {week}",
+      "axis": "Money ahead of today’s budgets, after the change in spend",
+      "after": "after 28 days",
+      "perDay": "{earned} a day. The plan promised {promised} a day.",
+      "onlyDemo": "Only the demo shop can do this, because its market is simulated. In a real shop, an experiment gives the answer."
+    },
+    "models": {
+      "title": "Which model plans best",
+      "note": "Every model splits the same total within the same limits.",
+      "model": "Model",
+      "promised": "Promised by the model",
+      "judged": "Expected by experiments, with the 80% range",
+      "lived": "Earned in the simulated 28 days",
+      "axis": "Extra revenue a day",
+      "figure": "Extra revenue a day by model",
+      "runAll": "Live through all {count}",
+      "progress": "{done} of {all} done",
+      "choose": "Show the plan of {model, select, calibrated {the calibrated model} other {{name}}}"
+    },
+    "curves": {
+      "title": "What more money brings",
+      "note": "Revenue a day for every level of spend. All channels share one scale, so a steeper line earns more.",
+      "today": "Today",
+      "plan": "Plan",
+      "others": "Other channels",
+      "spend": "Spend a day",
+      "revenue": "Revenue a day",
+      "average": "Average ROAS",
+      "effect": "1% more spend brings",
+      "effectValue": "{value}% more",
+      "error": "give or take {value}",
+      "effectLine": "1% more spend brings {value}% more revenue, give or take {error}.",
+      "point": "{spend} a day brings {revenue}",
+      "howTitle": "How to read this",
+      "how": "Every line gets flatter: the first orders are cheap, the next ones cost more. A good plan moves money from flat places to steep ones until one more dirham brings the same everywhere."
+    }
+  },
+  "landing": {
+    "title": "Find out which ads cause sales",
+    "body": "Meta, Google and TikTok each claim the same order. Nisba splits its value over the visits that led to it, switches ads off in a few regions to measure what they really cause, and corrects the split with the result.",
+    "openDemo": "Open the demo",
+    "openShop": "Visit the demo shop",
+    "simulated": "The demo shop, its customers and its ad accounts are simulated. That is why the true effect of every ad is known here.",
+    "figure": {
+      "title": "One order, four visits, nine answers",
+      "note": "Choose a model and see who gets the {amount}."
+    },
+    "proof": {
+      "title": "Graded against the truth",
+      "body": "A real shop never learns the true effect of its ads. This simulated shop does, so every method can be checked. These are the results, also where they stay uncertain.",
+      "tests": {
+        "title": "Experiments see what clicks miss",
+        "body": "The ads of one channel were switched off in a few regions for some weeks. The sales that went missing there show its real return on ad spend (ROAS).",
+        "point": "TikTok earns {click} if you count clicks. The experiment measured {measured}, and the truth is {truth}. For Google brand search the platform claims {claim}, which the experiment rules out."
+      },
+      "plans": {
+        "title": "Promises meet the market",
+        "body": "Each model split the same ad budget in its own way. Then the simulated market lived through every plan for 28 days.",
+        "point": "The plans of the five click models promised more and lost {least} to {most} a day. The plan corrected by experiments earned {earned} a day, less than the {promised} it promised.",
+        "figure": "Extra revenue a day by model",
+        "axis": "Extra revenue a day",
+        "promised": "Promised by the model",
+        "earned": "Earned in the simulated 28 days"
+      },
+      "accuracy": {
+        "title": "More credit in the right place",
+        "body": "The share of the credit that each model gives to the channels that really earned it, in this simulated shop.",
+        "point": "Three experiments bring the credit from {before} to {after}. The four channels without an experiment keep the mistakes of the clicks."
+      }
+    },
+    "how": {
+      "title": "How it works",
+      "record": {
+        "title": "Record the visits",
+        "body": "A small script notes where each visit comes from. Devices are joined when the same person signs in or orders on both."
+      },
+      "split": {
+        "title": "Split every order",
+        "body": "Eight models divide the value over the visits. Six follow a rule, two learn from all journeys."
+      },
+      "test": {
+        "title": "Switch ads off",
+        "body": "A channel pauses in a few regions. The other regions show what would have sold there."
+      },
+      "correct": {
+        "title": "Correct the credit",
+        "body": "The result scales the credit of the channel. Reports, alerts and budgets then use the corrected numbers."
+      }
+    },
+    "limits": {
+      "title": "What it does not do",
+      "see": {
+        "title": "It does not see everything",
+        "body": "People without consent or without a click leave no journey. Their orders are counted and shown as such."
+      },
+      "sure": {
+        "title": "It is not always sure",
+        "body": "An experiment takes weeks and needs enough orders. On a small channel the range stays wide, and the page says so."
+      },
+      "buy": {
+        "title": "It does not buy ads",
+        "body": "A plan is a proposal. In a real shop you set the budgets in the ad platforms yourself."
+      },
+      "read": {
+        "title": "It connects to one platform",
+        "body": "Costs from Meta are read directly. Costs from every other platform come as a CSV file."
+      },
+      "season": {
+        "title": "It does not know the season",
+        "body": "Plans learn from the last 16 weeks. A holiday or a sale can change what more money brings."
+      },
+      "numbers": {
+        "title": "These are not your numbers",
+        "body": "All results on this page come from one simulated shop. Another shop will see other results."
+      }
+    },
+    "end": {
+      "title": "Try it with a running shop",
+      "body": "Three demo accounts are ready: owner, analyst and viewer. Or buy something in the demo shop and watch your own order arrive."
+    },
+    "footer": {
+      "note": "A portfolio project. Every number in the demo is simulated.",
+      "web": "Web app on GitHub",
+      "api": "API on GitHub"
+    }
+  },
+  "campaigns": {
+    "title": "Campaigns",
+    "intro": "What every channel and campaign cost, and what it brought.",
+    "subtitle": "{period}, compared with {previous}.",
+    "csv": "Download CSV",
+    "csvHint": "All campaigns of these days. Revenue counts on the day of the order.",
+    "before": "before: {value}",
+    "kpi": {
+      "roas": "ROAS of all ads",
+      "target": "target {value}",
+      "spend": "Ad spend",
+      "credited": "Credited to ads",
+      "claimed": "Claimed by platforms",
+      "claimedHint": "{amount} of revenue claimed"
+    },
+    "reach": {
+      "channel": "{count, plural, =0 {No ad channel reaches the target of {target}} one {# of {total} ad channels reaches the target of {target}} other {# of {total} ad channels reach the target of {target}}}",
+      "campaign": "{count, plural, =0 {No ad campaign reaches the target of {target}} one {# of {total} ad campaigns reaches the target of {target}} other {# of {total} ad campaigns reach the target of {target}}}"
+    },
+    "tableTitle": "Cost and return",
+    "gap": "Widest gap: for {name} the platform claims {claim}, and {roas} is credited.",
+    "basisNote": {
+      "order": "Revenue counts on the day of the order.",
+      "touch": "Revenue counts on the day of the visit that earned it. The last days still grow, because people buy later."
+    },
+    "level": {
+      "label": "Rows",
+      "channel": "Channels",
+      "campaign": "Campaigns"
+    },
+    "view": {
+      "label": "Columns",
+      "money": "Return",
+      "traffic": "Traffic"
+    },
+    "basis": {
+      "label": "Revenue counts on the day of",
+      "order": "Day of the order",
+      "touch": "Day of the visit"
+    },
+    "filter": "Channel",
+    "anyChannel": "All channels",
+    "sort": "Sort by",
+    "sortBy": "Sort by: {column}",
+    "col": {
+      "name": "Channel",
+      "campaign": "Campaign",
+      "spend": "Spend",
+      "revenue": "Credited",
+      "roas": "ROAS here",
+      "plot": "Credited next to claimed",
+      "platformRoas": "Claimed",
+      "orders": "Orders",
+      "costPerOrder": "Cost per order",
+      "trend": "Per day",
+      "impressions": "Impressions",
+      "clicks": "Clicks",
+      "clickPrice": "Cost per click",
+      "visits": "Visits",
+      "conversionRate": "Orders per visit",
+      "newOrders": "New customers"
+    },
+    "hint": {
+      "revenue": "Revenue that the chosen model credits",
+      "roas": "Credited revenue divided by spend",
+      "platformRoas": "ROAS as the ad platform reports it",
+      "trend": "Credited revenue in gold, spend as a line"
+    },
+    "legend": {
+      "credited": "Credited here",
+      "claimed": "Claimed by the platform",
+      "target": "Target {value}",
+      "tested": "Corrected by an experiment"
+    },
+    "tested": "An experiment corrected this channel: {factor} of its click credit, 90% range {low} to {high}.",
+    "track": {
+      "both": "Credited {roas}, claimed {claim}, target {target}",
+      "one": "Credited {roas}, target {target}"
+    },
+    "group": {
+      "paid": "Paid ads",
+      "owned": "Own messages",
+      "free": "Without ad spend"
+    },
+    "total": "All paid ads",
+    "noName": "Without a campaign name",
+    "noNameHint": "The link carried no campaign tag",
+    "moved": "Already counted with the ads",
+    "movedBody": "Experiments showed that ads caused part of the orders in this group. That part is credited to the ads above and taken out here, so the sum stays the revenue of the shop.",
+    "anyway": "Bought without any ad",
+    "anywayBody": "Experiments showed that these orders would have come anyway, so no ad gets the credit.",
+    "open": "Show the campaigns of {channel}",
+    "close": "Hide the campaigns of {channel}",
+    "showCampaigns": "Compare all campaigns",
+    "none": "No campaign fits",
+    "noneBody": "This channel had no campaign in these days. Choose another channel or a longer period.",
+    "emptyTitle": "Every campaign will be listed here",
+    "emptyBody": "Spend, credited revenue and the claim of the platform, side by side. Three steps fill this page."
+  },
+  "health": {
+    "title": "Data health",
+    "subtitle": "Credit is only as good as the events behind it. These checks find out early when something is missing.",
+    "setup": "Nothing has arrived from this shop yet. Two steps start the recording, and the checks below turn green one by one.",
+    "verdict": {
+      "ok": "Everything arrives as it should",
+      "warn": "{count, plural, one {One thing is worth a look} other {# things are worth a look}}",
+      "bad": "{count, plural, one {One problem costs you data} other {# problems cost you data}}",
+      "none": "Waiting for the first event",
+      "last": "Last event {when}",
+      "window": "{days, plural, one {The checks look at the last day.} other {The checks look at the last # days.}}"
+    },
+    "facts": {
+      "visits": "Visits",
+      "orders": "Orders",
+      "devices": "People on several devices",
+      "waiting": "Events waiting"
+    },
+    "status": {
+      "ok": "Fine",
+      "warn": "Check",
+      "bad": "Problem",
+      "none": "No data yet"
+    },
+    "todo": "What to do",
+    "nothingYet": "There is nothing to judge yet.",
+    "checks": {
+      "events_flowing": {
+        "title": "Events keep arriving",
+        "ok": "The shop has sent something within the last two hours.",
+        "fix": "Check that the snippet is still on every page and that your server still sends orders."
+      },
+      "server_orders": {
+        "title": "Orders come from your server",
+        "ok": "{count} of {total} orders. A browser can lose an order when the page closes early. A server does not.",
+        "fix": "Only {count} of {total} orders came from your server. Send them with a signed request, as shown on this page."
+      },
+      "journeys": {
+        "title": "Orders have visits before them",
+        "ok": "{count} orders could be connected to earlier visits. Buyers who refused tracking are left out of this share.",
+        "fix": "Only {count} of {total} orders could be connected to a visit. Send the email address or the device number with every order."
+      },
+      "tagged_ads": {
+        "title": "Ad links name their campaign",
+        "ok": "{count, plural, =0 {Every ad visit names its campaign.} one {# ad visit came without a campaign name.} other {# ad visits came without a campaign name.}}",
+        "fix": "{count, plural, one {# ad visit} other {# ad visits}} came without a campaign name. Add utm_source, utm_medium and utm_campaign to the links of your ads."
+      },
+      "nothing_rejected": {
+        "title": "Every event could be read",
+        "ok": "{count, plural, =0 {Nothing was rejected.} one {# event was rejected.} other {# events were rejected.}}",
+        "fix": "{count, plural, one {# event was rejected.} other {# events were rejected.}} Choose \"Rejected\" in the list below to see why."
+      },
+      "consent": {
+        "title": "Buyers agree to tracking",
+        "ok": "Orders without consent still count as revenue. They are never connected to a person.",
+        "fix": "Few buyers agree, so most orders have no journey. Say in plain words what the data is for. Experiments work without consent."
+      }
+    },
+    "hours": {
+      "title": "Visits and orders per hour",
+      "note": "The last 72 hours. When visits stop while orders go on, the snippet is missing somewhere.",
+      "hour": "Hour",
+      "visits": "Visits",
+      "orders": "Orders",
+      "gap": "No visits",
+      "none": "The chart starts with the first visit."
+    },
+    "events": {
+      "title": "Events as they arrive",
+      "note": "What was sent and what was understood. Email addresses and phone numbers are hashed on arrival, so nobody can read them here.",
+      "type": {
+        "label": "Type of event",
+        "all": "All",
+        "visit": "Visits",
+        "identify": "Sign-ins",
+        "order": "Orders",
+        "refund": "Refunds"
+      },
+      "one": {
+        "visit": "Visit",
+        "identify": "Sign-in",
+        "order": "Order",
+        "refund": "Refund"
+      },
+      "status": {
+        "label": "Status",
+        "all": "Any status",
+        "queued": "Waiting",
+        "done": "Processed",
+        "rejected": "Rejected"
+      },
+      "source": {
+        "browser": "Browser",
+        "server": "Server",
+        "demo": "Simulation"
+      },
+      "time": "Time",
+      "what": "Understood as",
+      "from": "Sent by",
+      "hold": "Hold the list",
+      "follow": "Follow again",
+      "held": "The list stands still while you read.",
+      "older": "Older events",
+      "newest": "Back to the newest",
+      "by": "Recognized by {list}",
+      "anonymous": "Nobody recognized",
+      "id": {
+        "email": "email address",
+        "phone": "phone number",
+        "customer": "customer number"
+      },
+      "none": "No event fits",
+      "noneBody": "Choose another type or status.",
+      "noneYet": "No event has arrived yet",
+      "noneYetBody": "Open your shop after you have put the snippet on it. The visit appears here within seconds.",
+      "open": "Open the event"
+    },
+    "event": {
+      "happened": "Happened",
+      "received": "Received",
+      "number": "Event {id}",
+      "understood": "What was understood",
+      "campaign": "Campaign",
+      "page": "First page",
+      "order": "Order number",
+      "amount": "Amount",
+      "person": "Person",
+      "noConsent": "Refused tracking, so the order is not connected to anybody",
+      "engaged": "Interest",
+      "engagedYes": "Looked at more than one page or stayed 15 seconds",
+      "engagedNo": "Left quickly",
+      "waiting": "This event has not been processed yet.",
+      "why": "Why it was rejected",
+      "decided": "How the channel was decided",
+      "decidedNote": "The first evidence from the top decides.",
+      "step": {
+        "rule": "Your own rules",
+        "utm": "Campaign tags in the link",
+        "click_id": "Click number of an ad platform",
+        "referrer": "Website the visitor came from",
+        "nothing": "Nothing is known, so it counts as direct"
+      },
+      "here": "Decided here",
+      "notFound": "Nothing found",
+      "notNeeded": "Not needed",
+      "stored": "What is stored",
+      "storedNote": "Exactly as it is kept, shown as plain text.",
+      "openOrder": "Open the order",
+      "rules": "Change the channel rules"
+    },
+    "install": {
+      "title": "Put the snippet on your shop",
+      "note": "At the end of every page. It records a visit, its campaign link and nothing else.",
+      "consent": "My shop asks for consent",
+      "consentHint": "The snippet then waits, and stores nothing until the visitor agrees.",
+      "agree": "When the visitor answers the banner",
+      "identify": "When a customer signs in",
+      "identifyHint": "This connects the phone and the laptop of one person. The address is hashed on arrival.",
+      "thanks": "On the thank-you page, only if your server cannot send orders",
+      "waiting": "Waiting for the first visit",
+      "works": "Visits arrive",
+      "noKey": "There is no public key. The owner can create one in the settings."
+    },
+    "server": {
+      "title": "Send orders from your server",
+      "note": "Signed with a secret key, so nobody can invent an order. Sending the same order twice does no harm.",
+      "language": "Language of the example",
+      "waiting": "Waiting for the first order",
+      "works": "Orders arrive",
+      "key": "The example uses the key \"{name}\". Its secret ends in {last4}.",
+      "secret": "Keep the secret in the environment variable NISBA_SECRET. It was shown once, when the key was created.",
+      "noKey": "There is no secret key yet.",
+      "create": "Create a secret key",
+      "askOwner": "Only the owner can create one.",
+      "fields": "What the fields do",
+      "field": {
+        "email": "Connects the order to earlier visits. Hashed on arrival.",
+        "phone": "The same, for shops that ask for a number instead.",
+        "deviceId": "The value of nb_d from the browser storage. It finds the visits even without an address.",
+        "consent": "Send false if the buyer refused. The order counts, but is never connected to a person.",
+        "firstOrder": "True or false if your shop knows it. Otherwise Nisba works it out."
+      },
+      "refunds": "Refunds go to /api/s2s/refunds in the same way, with id, orderId, amount, currency and refundedAt."
+    },
+    "hidden": "Keys are hidden from viewers. An analyst or the owner can copy the finished code here."
+  },
+  "ask": {
+    "title": "Ask",
+    "subtitle": "Write a question in English or Arabic. The answer is calculated from your reports. No language model writes a number.",
+    "field": "Your question",
+    "placeholder": "Which channel had the best ROAS last month?",
+    "send": "Ask",
+    "asking": "Reading the reports",
+    "clear": "Clear the answers",
+    "examples": "Questions that work",
+    "try": "Try one of these",
+    "kind": {
+      "summary": "Totals",
+      "ranking": "Best and worst",
+      "channel": "One channel",
+      "compare": "Compare",
+      "claims": "Platform claims",
+      "why_change": "Causes",
+      "forecast": "Forecast",
+      "budget": "Budget"
+    },
+    "question": {
+      "summary": "What was our revenue last week?",
+      "ranking": "Which channel had the best ROAS last month?",
+      "channel": "How did TikTok do in the last 28 days?",
+      "compare": "Compare Meta prospecting and Snapchat",
+      "claims": "How many orders do the platforms claim?",
+      "why_change": "Why did ROAS change last week?",
+      "forecast": "What will ROAS be when late orders arrive?",
+      "budget": "How should I shift the budget?"
+    },
+    "source": {
+      "ai": "Claude understood the question",
+      "aiHint": "Claude turned the question into a report request. The numbers come from the report.",
+      "rules": "Understood by fixed rules",
+      "rulesHint": "Claude is not connected or did not answer, so known words in the question decided. Simple wording works best."
+    },
+    "model": "Credit: {model}",
+    "open": {
+      "overview": "Open the overview",
+      "attribution": "Compare the models",
+      "campaigns": "Open these campaigns",
+      "budget": "Open the budget",
+      "health": "Open data health"
+    },
+    "facts": {
+      "label": "The numbers behind the answer",
+      "before": "before: {value}",
+      "target": "Target {value}",
+      "move": "{before} to {after}",
+      "today": "Today",
+      "plan": "Plan",
+      "lowered": "Pulled it down",
+      "raised": "Pulled it up"
+    },
+    "unknownTitle": "The reports do not answer this",
+    "emptyTitle": "Ask as soon as there is something to count",
+    "emptyBody": "Questions about revenue, channels, causes and budgets are answered from your own orders. Three steps bring them in."
+  },
+  "shop": {
+    "brand": "Sidra & Salt",
+    "bar": "Demo shop: no payment, no delivery.",
+    "barLink": "What is this for?",
+    "skip": "Skip to the products",
+    "hero": {
+      "title": "Oud, rose and sea salt for the bath and the majlis",
+      "body": "Six products, invented for this demo. Arrive through an ad, order something, and see which ad gets the credit.",
+      "products": "See the products",
+      "ads": "Arrive through an ad"
+    },
+    "consent": {
+      "title": "May this shop remember your visits?",
+      "body": "If you agree, this browser keeps a random number. Nisba records when you came, through which link, and whether on a phone or a computer. If you refuse, nothing is recorded.",
+      "yes": "Agree",
+      "no": "Refuse",
+      "change": "Change the cookie choice"
+    },
+    "ads": {
+      "eyebrow": "Behind the shop",
+      "title": "Arrive through an ad",
+      "body": "Every card opens the shop again with a real campaign link, as a click on that ad would. Take two or three of them, then order something.",
+      "open": "Arrive through {channel}: {format}",
+      "here": "You came this way",
+      "sponsored": "Sponsored",
+      "tiktok": {
+        "format": "Video",
+        "headline": "Unboxing the bakhoor gift set"
+      },
+      "instagram": {
+        "format": "Photo post",
+        "headline": "Taif rose, for linen and rooms"
+      },
+      "search": {
+        "format": "Search for the shop name",
+        "query": "sidra and salt",
+        "headline": "Sidra & Salt: the shop",
+        "text": "Bath and home fragrance, made for this demo."
+      },
+      "shopping": {
+        "format": "Shopping result",
+        "query": "oud candle"
+      },
+      "newsletter": {
+        "format": "Newsletter",
+        "headline": "This week: salt, lemon, mint",
+        "text": "The scrub that smells of the sea."
+      }
+    },
+    "visits": {
+      "title": "What Nisba recorded about you",
+      "other": "Another link",
+      "order": "Your order",
+      "undecided": "Nothing yet. Answer the question about your visits first.",
+      "refused": "Nothing, because you refused. You can still order.",
+      "loading": "Your first visit is being recorded.",
+      "blocked": "Your browser blocked the tracker, so nothing is recorded.",
+      "count": "{count, plural, one {One visit. Come back through another ad to make it a journey.} other {# visits. Order something to see how they share the credit.}}"
+    },
+    "products": {
+      "title": "The collection",
+      "add": "Add to bag",
+      "addNamed": "Add {name} to the bag"
+    },
+    "bag": {
+      "title": "Your bag",
+      "open": "{count, plural, =0 {Bag, empty} one {Bag, # item} other {Bag, # items}}",
+      "empty": "Your bag is empty",
+      "emptyBody": "Add a product to place a demo order.",
+      "less": "One less: {name}",
+      "more": "One more: {name}",
+      "total": "Total",
+      "region": "Deliver to",
+      "regionHint": "Only a number for the dashboard: nothing is sent.",
+      "person": "Let Nisba recognise you on another device (optional)",
+      "email": "Email",
+      "phone": "Phone",
+      "personHint": "Order with the same address on your phone and computer, and their visits become one journey. The address is hashed on arrival and not kept.",
+      "refused": "You refused tracking, so this order will not be connected to your visits. It still counts in the total of the shop.",
+      "undecided": "You have not answered the question about your visits. Without your consent the order is not connected to them.",
+      "submit": "Place the demo order",
+      "noPayment": "No payment and no delivery. The order only appears in the demo dashboard."
+    },
+    "thanks": {
+      "title": "Thank you. Now look at what Nisba saw.",
+      "subtitle": "Order {id}. Nothing is charged and nothing will be sent.",
+      "receipt": "Your order",
+      "each": "{count} at {price}",
+      "journey": "Your own journey",
+      "waiting": "Nisba is looking for your visits",
+      "waitingBody": "This takes about a second.",
+      "slow": "This takes longer than usual",
+      "slowBody": "The order has arrived, but it has not been processed yet. This page keeps looking.",
+      "one": "One visit came before this order, so every click model gives it everything. Come back through a second ad and order again to see the models disagree.",
+      "many": "{count, plural, one {# visit} other {# visits}} came before this order. Every model splits {total} differently. Switch between them.",
+      "others": "Visits on other devices",
+      "othersHint": "{count, plural, one {# visit, not shown here} other {# visits, not shown here}}",
+      "othersNote": "The email or phone number of this order is also known from another device. Anybody could have typed it here, so only the visits of this browser are shown. The calibrated model is left out, because it depends on which ads those other visits came from.",
+      "time": "Times follow the clock of the demo market, which runs faster than yours.",
+      "refusedTitle": "You refused tracking, so there is no journey",
+      "refusedBody": "Nisba knows the amount and the region of this order, and nothing about you. The order counts in the total of the shop, and no ad gets credit for it.",
+      "noneTitle": "No visit before this order was found",
+      "noneBody": "The browser may block storage, or the visit was not recorded in time. The order counts in the total of the shop under \"No journey\".",
+      "allow": "Agree and try again",
+      "dashboardTitle": "See it from the side of the shop",
+      "dashboardBody": "Order {id} is now one of the newest orders on the live page. Sign in as a demo user with one click.",
+      "dashboard": "Open the dashboard",
+      "again": "Arrive through another ad",
+      "missingTitle": "This order does not exist",
+      "missingBody": "The link may be incomplete, or the demo data has been written again since.",
+      "back": "Back to the shop"
+    },
+    "footer": {
+      "about": "Sidra & Salt is not a real shop. It belongs to Nisba, which shows shops which ads really sell.",
+      "nisba": "About Nisba",
+      "dashboard": "Demo dashboard"
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "subtitle": "Your shop, the people who may open it, and where its data comes from.",
+    "menu": "Sections of the settings",
+    "demo": "Everybody who tries the demo shares this shop, so others see what you change. Connecting an ad account and importing spend are switched off here.",
+    "roleNote": {
+      "viewer": "You are a viewer here: you can read most settings, but change none.",
+      "analyst": "You are an analyst here: alert rules and spend imports are yours to change. The rest belongs to the owner."
+    },
+    "tab": {
+      "shop": {
+        "title": "Shop",
+        "note": "Name, default model, target"
+      },
+      "members": {
+        "title": "Members",
+        "note": "Who may read and change what"
+      },
+      "keys": {
+        "title": "Keys",
+        "note": "For the snippet and your server"
+      },
+      "rules": {
+        "title": "Channel rules",
+        "note": "Which channel a link counts for"
+      },
+      "spend": {
+        "title": "Ad spend",
+        "note": "Meta account and CSV files"
+      },
+      "alerts": {
+        "title": "Alert rules",
+        "note": "What Nisba watches"
+      },
+      "privacy": {
+        "title": "Erase a person",
+        "note": "On request, for good"
+      }
+    },
+    "shop": {
+      "title": "The shop",
+      "note": "These values apply to everybody who opens the shop.",
+      "name": "Name",
+      "siteUrl": "Address of the shop",
+      "siteUrlHint": "A full address, with https:// at the start.",
+      "siteUrlBad": "The address has to start with http:// or https://.",
+      "defaultModel": "Model that reports start with",
+      "targetRoas": "Target return on ad spend (ROAS)",
+      "targetRoasHint": "Revenue that {one} of ads should bring. Campaigns below it are marked.",
+      "save": "Save the shop",
+      "saved": "The shop has been saved",
+      "fixedTitle": "Fixed since the shop was created",
+      "fixedNote": "Old and new numbers would not fit together if these changed.",
+      "currency": "Currency",
+      "timezone": "Days begin at midnight in",
+      "lookback": "Visits that can get credit",
+      "lookbackValue": "{count, plural, one {up to # day before the order} other {up to # days before the order}}",
+      "halfLife": "Time decay: a visit counts half after",
+      "halfLifeValue": "{count, plural, one {# day} other {# days}}"
+    },
+    "members": {
+      "title": "Members",
+      "note": "Everybody signs in with an account of their own.",
+      "you": "You",
+      "since": "Since {date}",
+      "roleOf": "Role of {name}",
+      "changed": "{name} has a new role: {role}",
+      "can": {
+        "owner": "Everything, with members, keys, channel rules and erasure",
+        "analyst": "Reads everything, runs experiments, plans budgets, imports spend",
+        "viewer": "Reads the reports. Cannot see keys"
+      },
+      "remove": "Remove {name}",
+      "removeTitle": "Remove {name} from this shop?",
+      "removeBody": "Access ends at once. The account itself stays, and you can add it again.",
+      "removeSelf": "You lose access to this shop at once. Another owner would have to add you again.",
+      "removed": "{name} can no longer open this shop",
+      "lastOwner": "A shop needs an owner, so the only one cannot be changed or removed.",
+      "demoLocked": "The three demo accounts cannot be changed here. Otherwise the demo login would stop working for everybody.",
+      "addTitle": "Add somebody",
+      "addNote": "The person registers first, then you add the email address. No invitation is sent.",
+      "email": "Email of the account",
+      "role": "Role",
+      "add": "Add to the shop",
+      "added": "{name} can open this shop now"
+    },
+    "keys": {
+      "title": "Keys",
+      "note": "A public key stands in the pages of the shop and can only add events. A secret key signs the orders that your server sends.",
+      "viewer": "Viewers cannot see the keys of a shop. An analyst or the owner can.",
+      "create": "Create a key",
+      "createNote": "Use one key per place, so you can revoke it without stopping the others.",
+      "kind": "Where will it be used?",
+      "public": "Public key",
+      "publicBody": "In the snippet on the pages of the shop. Visitors can see it.",
+      "secret": "Secret key",
+      "secretBody": "On your server, to sign orders and refunds. Never put it in a page.",
+      "name": "Name",
+      "nameHint": "The place that uses it, such as \"Checkout server\".",
+      "submit": "Create",
+      "readyPublic": "The key is ready",
+      "readyPublicBody": "Put it into the snippet. You find both under Data health at any time.",
+      "readySecret": "Copy the secret now",
+      "readySecretBody": "It is shown only this once. Nisba keeps it encrypted to check signatures, and cannot show it again.",
+      "keyId": "Key",
+      "secretValue": "Secret",
+      "stored": "I have stored the secret",
+      "copy": "Copy: {what}",
+      "lastUsed": "Used {when}",
+      "never": "Never used",
+      "created": "Created {date}",
+      "ends": "Secret ends with {last4}",
+      "revoked": "Revoked {date}",
+      "revoke": "Revoke",
+      "revokeTitle": "Revoke \"{name}\"?",
+      "revokePublic": "Pages with this key stop recording visits at once. A revoked key cannot be used again.",
+      "revokeSecret": "Orders that are signed with it are refused at once. A revoked key cannot be used again.",
+      "revokedToast": "\"{name}\" no longer works",
+      "demoLocked": "The demo shop runs on this key, so it cannot be revoked.",
+      "install": "Snippet for the shop",
+      "server": "Example for the server",
+      "empty": "No keys yet",
+      "emptyBody": "Create a public key for the snippet first."
+    },
+    "rules": {
+      "title": "Channel rules",
+      "note": "Nisba reads the channel from the link and from the site before it. Your rules are asked first, from top to bottom, and the first match decides. Visits that are already recorded keep their channel.",
+      "when": "If",
+      "then": "then",
+      "field": {
+        "utm_source": "utm_source",
+        "utm_medium": "utm_medium",
+        "utm_campaign": "utm_campaign",
+        "referrer": "Site before",
+        "landing": "First page"
+      },
+      "op": {
+        "equals": "is",
+        "contains": "contains",
+        "starts": "starts with"
+      },
+      "fieldOf": "Rule {number}: what to look at",
+      "opOf": "Rule {number}: how to compare",
+      "valueOf": "Rule {number}: text",
+      "channelOf": "Rule {number}: channel",
+      "up": "Move rule {number} up",
+      "down": "Move rule {number} down",
+      "remove": "Remove rule {number}",
+      "decides": "Decides the link below",
+      "add": "Add a rule",
+      "save": "Save the rules",
+      "saved": "The rules apply to new visits from now on",
+      "unsaved": "Not saved yet",
+      "discard": "Discard",
+      "incomplete": "Every rule needs a text to compare with.",
+      "empty": "No rules, and most shops need none",
+      "emptyBody": "A rule helps when a partner tags links in an unusual way, for example utm_source=gulfdeals for an influencer.",
+      "test": {
+        "title": "Try a link",
+        "note": "The rules above are used as they stand, saved or not. Nothing is recorded.",
+        "url": "Link of the visit",
+        "referrer": "Site before it (optional)",
+        "examples": "Examples",
+        "example": {
+          "tiktok": "TikTok ad",
+          "google": "Google ad with a click ID",
+          "newsletter": "Newsletter",
+          "assistant": "AI assistant",
+          "typed": "Typed address"
+        },
+        "result": "Counts for",
+        "waiting": "Paste a link to see its channel.",
+        "why": {
+          "rule": "Your own rule decided.",
+          "ruleNumber": "Your rule {number} decided.",
+          "utm": "The campaign tags in the link decided.",
+          "click_id": "The click ID of the ad platform decided.",
+          "referrer": "The site before it decided.",
+          "nothing": "Nothing says where it came from, so it counts as direct."
+        },
+        "source": "Source",
+        "medium": "Medium",
+        "campaign": "Campaign",
+        "clickId": "Click ID",
+        "site": "Site before"
+      }
+    },
+    "spend": {
+      "meta": {
+        "title": "Meta ad account",
+        "note": "Nisba reads the spend, clicks and claimed purchases of the last 28 days again and again, because Meta still corrects them.",
+        "demo": "The ads of the demo shop are invented, so there is no account to connect. This works in a shop that you register yourself.",
+        "account": "Ad account ID",
+        "accountHint": "From Ads Manager, for example act_1234567890.",
+        "accountBad": "An ad account ID is a number, with or without act_.",
+        "token": "Access token",
+        "tokenHint": "It needs the permission ads_read. Nisba tries it first, then stores it encrypted.",
+        "connect": "Connect the account",
+        "connecting": "Asking Meta",
+        "connected": "The account is connected. Its spend is being read.",
+        "none": "No account is connected.",
+        "status": {
+          "new": "First reading",
+          "ok": "Connected",
+          "error": "Needs attention"
+        },
+        "read": "Read {when}",
+        "unread": "Not read yet",
+        "campaigns": "{count, plural, one {# campaign} other {# campaigns}}",
+        "ends": "Token ends with {last4}",
+        "sync": "Read now",
+        "syncing": "The account is being read. This can take a minute.",
+        "disconnect": "Disconnect",
+        "disconnectTitle": "Disconnect this ad account?",
+        "disconnectBody": "Nisba forgets the token. The spend that was read stays in the reports.",
+        "disconnected": "The account is disconnected"
+      },
+      "csv": {
+        "title": "Import a CSV file",
+        "note": "The export of any ad platform works if it has a day, a campaign and a cost column. The same days imported again are replaced, not added.",
+        "demo": "The numbers of the demo shop cannot be replaced. You can check a file here, and the last step is switched off.",
+        "steps": "Steps of the import",
+        "step": {
+          "file": "Choose a file",
+          "check": "Check it",
+          "done": "Import it"
+        },
+        "drop": "Drop a CSV file here",
+        "dropHint": "Up to 3 MB and 20,000 lines",
+        "choose": "Choose a file",
+        "another": "Another file",
+        "example": "Use an example",
+        "exampleName": "example.csv",
+        "lines": "{count, plural, one {# line} other {# lines}}",
+        "platform": "Exported from",
+        "platforms": {
+          "google": "Google Ads",
+          "meta": "Meta",
+          "tiktok": "TikTok",
+          "snapchat": "Snapchat",
+          "influencers": "Influencer payments",
+          "other": "Another platform"
+        },
+        "currency": "Currency of the costs",
+        "currencySame": "The same as the shop.",
+        "currencyRate": "Converted to {to} at the official fixed rates.",
+        "currencyNo": "There is no fixed rate between {from} and {to}. Convert the costs in the file first.",
+        "dates": "A date such as 03/04/2026 means",
+        "dayFirst": "3 April",
+        "monthFirst": "4 March",
+        "check": "Check the file",
+        "checking": "Reading the file",
+        "checkHint": "Nothing is saved in this step.",
+        "days": "Days",
+        "campaigns": "Campaigns",
+        "campaign": "Campaign",
+        "channel": "Channel",
+        "channelOf": "Channel of {name}",
+        "channelNote": "The channel was read from the name. Change it where it is wrong.",
+        "corrected": "Corrected",
+        "spend": "Spend",
+        "left": "Lines left out",
+        "errorsTitle": "{count, plural, one {# line cannot be used} other {# lines cannot be used}}",
+        "errorsNote": "Correct them in the file and check it again, or import the rest without them.",
+        "line": "Line {number}",
+        "error": {
+          "number": "\"{value}\" is not a number.",
+          "range": "\"{value}\" is negative or far too large.",
+          "date": "\"{value}\" is not a date.",
+          "dateRange": "{value} lies in the future or before 2015.",
+          "campaign": "The name of the campaign is missing.",
+          "counts": "More impressions or clicks than one day can have.",
+          "currency": "The cost cannot be converted to the currency of the shop.",
+          "other": "This line cannot be read."
+        },
+        "nothing": "No line of the file can be used",
+        "import": "Import {spend}",
+        "importing": "Importing",
+        "doneTitle": "{count, plural, one {# campaign is imported} other {# campaigns are imported}}",
+        "doneBody": "{spend} over {days, plural, one {# day} other {# days}}. The reports use it from now on.",
+        "campaignsLink": "Open campaigns",
+        "next": "Import another file"
+      },
+      "history": {
+        "title": "Earlier imports",
+        "file": "File",
+        "days": "Days",
+        "when": "Imported"
+      }
+    },
+    "alerts": {
+      "title": "What Nisba watches",
+      "note": "Every hour is compared with the same hours of earlier weeks. What stands out appears at the bell in the header.",
+      "watch": "Watch: {rule}",
+      "on": "On",
+      "off": "Off",
+      "tracking_gap": {
+        "title": "Visits stop arriving",
+        "body": "Orders keep coming, but less than a quarter of the usual visits. Often the snippet is missing on a page."
+      },
+      "spend_spike": {
+        "title": "Spend jumps",
+        "body": "A campaign spends several times its usual amount for the hour. Often it is a typing mistake in a budget.",
+        "param": "Warn from",
+        "option": "{factor} times the usual"
+      },
+      "roas_drop": {
+        "title": "Return falls",
+        "body": "A channel earned far less per unit of spend in the last 3 days than in the 4 weeks before, beyond chance.",
+        "param": "Warn when it falls by",
+        "option": "{share} or more"
+      },
+      "bot_traffic": {
+        "title": "Visits that look like bots",
+        "body": "A campaign brings far more visits than usual, and hardly any of them does anything."
+      },
+      "utm_missing": {
+        "title": "Ad links without campaign tags",
+        "body": "At least a tenth of the paid visits of a day does not say which campaign sent them."
+      },
+      "again": "A rule that is switched on again does not report old news."
+    },
+    "privacy": {
+      "title": "Erase a person",
+      "note": "For a customer who asks to be forgotten. One of the three details is enough.",
+      "demo": "Try it: order something in the demo shop with an email address, then erase that address here.",
+      "openShop": "Open the demo shop",
+      "email": "Email",
+      "phone": "Phone",
+      "phoneHint": "With or without the country code.",
+      "customer": "Customer number",
+      "customerHint": "As your shop sends it with orders.",
+      "submit": "Erase this person",
+      "confirmTitle": "Erase this person for good?",
+      "confirmBody": "The links between the visits are destroyed. Nobody can bring them back, and neither can Nisba.",
+      "confirm": "Erase for good",
+      "found": "The person is forgotten",
+      "foundBody": "{visits, plural, =0 {No visit} one {# visit} other {# visits}} and {orders, plural, =0 {no order} one {# order} other {# orders}} no longer lead to anybody.",
+      "missing": "Nobody with these details is known",
+      "missingBody": "This shop has no visit or order that belongs to them. Nothing was changed.",
+      "gone": "What is destroyed",
+      "goneItems": {
+        "ids": "Email, phone and customer number, which were only ever kept as hashes",
+        "devices": "The number of every browser the person used",
+        "events": "The links between visits, and the raw events of the last 7 days"
+      },
+      "stays": "What stays",
+      "staysItems": {
+        "orders": "Amounts of the orders, without a person, because they belong to the books of the shop",
+        "credit": "The credit of the channels, as plain numbers"
+      }
+    }
+  }
+}

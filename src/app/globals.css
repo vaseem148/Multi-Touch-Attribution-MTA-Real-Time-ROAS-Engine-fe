@@ -1,0 +1,463 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Nisba: ink, gold and ice. The surface is a deep blue ink with a fine grid. Two accents carry
+ * meaning everywhere: gold is money a model credits, ice is what is known from experiments or from
+ * the simulator. What a platform claims is only ever an outline. Channels have a fixed colour and a
+ * two-letter code (--ch-*); colour never stands alone.
+ * The nine marketing channel colours were searched and checked as a set for colour-vision
+ * deficiency (every pair, both themes) and for 3:1 contrast on the card surface.
+ */
+:root {
+  --radius: 0.625rem;
+  --background: #f3f5fa;
+  --foreground: #0d1526;
+  --card: #ffffff;
+  --card-foreground: #0d1526;
+  --card-edge: #ffffff;
+  --popover: #ffffff;
+  --popover-foreground: #0d1526;
+  --primary: #111b30;
+  --primary-foreground: #f4f7fd;
+  --secondary: #eaeef6;
+  --secondary-foreground: #1b2742;
+  --muted: #eef1f7;
+  --muted-foreground: #54607a;
+  --border: #dce2ed;
+  --input: #c5cede;
+  --ring: #0891b2;
+  --destructive: #c4242f;
+
+  /* Money: revenue that the chosen model credits. */
+  --money: #c98a00;
+  --money-text: #855300;
+  --money-soft: #fdf3dc;
+  --money-ink: #1c1303;
+  --money-strong: #f0ab35;
+  /* Truth: experiments, and what the simulator knows. */
+  --truth: #0891b2;
+  --truth-text: #00677f;
+  --truth-soft: #dff5fa;
+  --truth-ink: #02151b;
+
+  --good: #0a7a3b;
+  --warning: #a84300;
+  --critical: #c4242f;
+  --info: #1f5fc4;
+
+  --claim: #7a869e;
+  --click: #8b97ae;
+  /* Two poles around "as it should be": a model gives a channel too much or too little. */
+  --over: #d43d5c;
+  --under: #2f6fe0;
+  --grid: #e7ebf3;
+  --axis: #b9c3d5;
+
+  --ch-mp: #0161af;
+  --ch-mp-ink: #ffffff;
+  --ch-mr: #7c57e8;
+  --ch-mr-ink: #ffffff;
+  --ch-gb: #cd2042;
+  --ch-gb-ink: #ffffff;
+  --ch-gg: #da6e07;
+  --ch-gg-ink: #0b0f18;
+  --ch-tt: #dd6eb1;
+  --ch-tt-ink: #0b0f18;
+  --ch-sc: #4a660d;
+  --ch-sc-ink: #ffffff;
+  --ch-in: #823877;
+  --ch-in-ink: #ffffff;
+  --ch-em: #209de1;
+  --ch-em-ink: #0b0f18;
+  --ch-wa: #43a26a;
+  --ch-wa-ink: #0b0f18;
+  --ch-os: #5f6d88;
+  --ch-os-ink: #ffffff;
+  --ch-ai: #68758e;
+  --ch-ai-ink: #ffffff;
+  --ch-so: #7f8ca5;
+  --ch-so-ink: #0b0f18;
+  --ch-rf: #8a97ae;
+  --ch-rf-ink: #0b0f18;
+  --ch-di: #3f4b63;
+  --ch-di-ink: #ffffff;
+  --ch-op: #68758e;
+  --ch-op-ink: #ffffff;
+  --ch-no: #7a869e;
+
+  --glow-money: rgb(201 138 0 / 10%);
+  --glow-truth: rgb(8 145 178 / 10%);
+  --grid-line: rgb(17 27 48 / 5%);
+  --shadow-card: 0 1px 2px rgb(16 26 48 / 5%), 0 8px 24px -16px rgb(16 26 48 / 18%);
+}
+
+.dark {
+  --background: #070b14;
+  --foreground: #e9eef7;
+  --card: #0d1320;
+  --card-foreground: #e9eef7;
+  --card-edge: rgb(255 255 255 / 5%);
+  --popover: #121a2b;
+  --popover-foreground: #e9eef7;
+  --primary: #e9eef7;
+  --primary-foreground: #0a101d;
+  --secondary: #172135;
+  --secondary-foreground: #d7dfee;
+  --muted: #131b2c;
+  --muted-foreground: #95a2ba;
+  --border: #1e2a41;
+  --input: #2d3b57;
+  --ring: #5fdcef;
+  --destructive: #ff7a7d;
+
+  --money: #f7b955;
+  --money-text: #f7b955;
+  --money-soft: #251d10;
+  --money-ink: #1c1303;
+  --money-strong: #f7b955;
+  --truth: #5fdcef;
+  --truth-text: #5fdcef;
+  --truth-soft: #0c2530;
+
+  --good: #4ad07d;
+  --warning: #ff9a5c;
+  --critical: #ff7a7d;
+  --info: #7db4ff;
+
+  --claim: #8190ab;
+  --click: #7483a0;
+  --over: #f2637e;
+  --under: #5794ff;
+  --grid: #18233a;
+  --axis: #34435f;
+
+  --ch-mp: #0f6bbf;
+  --ch-mr: #9664f6;
+  --ch-mr-ink: #0b0f18;
+  --ch-gb: #de1042;
+  --ch-gg: #f86f14;
+  --ch-tt: #e26daf;
+  --ch-sc: #426f1a;
+  --ch-in: #9e3e8d;
+  --ch-em: #2da4dd;
+  --ch-wa: #52af68;
+  --ch-os: #93a3c0;
+  --ch-os-ink: #0b0f18;
+  --ch-ai: #8392ae;
+  --ch-ai-ink: #0b0f18;
+  --ch-so: #74829f;
+  --ch-rf: #5f6d88;
+  --ch-rf-ink: #ffffff;
+  --ch-di: #b4c0d6;
+  --ch-di-ink: #0b0f18;
+  --ch-op: #5f6d88;
+  --ch-no: #8190ab;
+
+  --glow-money: rgb(247 185 85 / 9%);
+  --glow-truth: rgb(95 220 239 / 10%);
+  --grid-line: rgb(148 174 222 / 5%);
+  --shadow-card: 0 1px 0 rgb(0 0 0 / 30%), 0 16px 40px -28px rgb(0 0 0 / 80%);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  --color-money: var(--money);
+  --color-money-text: var(--money-text);
+  --color-money-soft: var(--money-soft);
+  --color-money-ink: var(--money-ink);
+  --color-money-strong: var(--money-strong);
+  --color-truth: var(--truth);
+  --color-truth-text: var(--truth-text);
+  --color-truth-soft: var(--truth-soft);
+  --color-truth-ink: var(--truth-ink);
+  --color-good: var(--good);
+  --color-warning: var(--warning);
+  --color-critical: var(--critical);
+  --color-info: var(--info);
+  --color-claim: var(--claim);
+  --color-click: var(--click);
+  --color-over: var(--over);
+  --color-under: var(--under);
+  --color-grid: var(--grid);
+  --color-axis: var(--axis);
+  --radius-sm: calc(var(--radius) - 5px);
+  --radius-md: calc(var(--radius) - 3px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 10px);
+  --font-sans: var(--font-geist), var(--font-plex-arabic), ui-sans-serif, system-ui, sans-serif;
+  --font-mono:
+    var(--font-geist-mono), var(--font-plex-arabic), ui-monospace, 'Cascadia Code', monospace;
+
+  --animate-drift: drift var(--drift, 8s) linear infinite;
+  --animate-draw: draw 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-arrive: arrive 1600ms ease-out both;
+  --animate-rise: rise 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-comet: comet 1500ms cubic-bezier(0.45, 0, 0.25, 1) both;
+  --animate-flash: flash 2600ms ease-out both;
+  --animate-reveal: reveal 1100ms cubic-bezier(0.35, 0, 0.2, 1) both;
+
+  /* The dots of a stream move by one gap, so the loop has no seam. */
+  @keyframes drift {
+    to {
+      stroke-dashoffset: calc(var(--gap) * -1px);
+    }
+  }
+  /* A path with pathLength=1 draws itself from its start. */
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes arrive {
+    0% {
+      opacity: 0;
+    }
+    25% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  /* A short light runs along a path with pathLength=1 and a dash of 0.25. */
+  @keyframes comet {
+    from {
+      stroke-dashoffset: 0.25;
+    }
+    to {
+      stroke-dashoffset: -1;
+    }
+  }
+  @keyframes flash {
+    0%,
+    30% {
+      background-color: color-mix(in srgb, var(--money) 26%, transparent);
+    }
+  }
+  /* Uncovers lines from left to right, as time runs. */
+  @keyframes reveal {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply scroll-smooth;
+    scrollbar-gutter: stable;
+  }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+  /* The gutter already keeps the page still, so a dialog must not add its own margin for it. */
+  body[data-scroll-locked] {
+    margin-right: 0 !important;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--truth) 35%, transparent);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Small instrument label above panels and in table heads. Arabic has no capitals and no tracking. */
+@utility eyebrow {
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  font-weight: 500;
+  color: var(--muted-foreground);
+  &:where([dir='ltr'], [dir='ltr'] *) {
+    font-family: var(--font-mono);
+    letter-spacing: 0.03em;
+  }
+}
+
+@utility scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--input) transparent;
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* A panel: ink with a lit upper edge. */
+@utility panel {
+  background-color: var(--card);
+  box-shadow:
+    inset 0 1px 0 var(--card-edge),
+    var(--shadow-card);
+}
+
+/* Measurement grid with the two accents as faint light sources. */
+@utility bg-ink {
+  background-image:
+    radial-gradient(ellipse 50% 60% at 12% -10%, var(--glow-truth), transparent 70%),
+    radial-gradient(ellipse 45% 55% at 92% -8%, var(--glow-money), transparent 70%),
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    100% 100%,
+    44px 44px,
+    44px 44px;
+  background-position:
+    0 0,
+    0 0,
+    center top,
+    center top;
+}
+
+/* Text that comes from events: shown exactly, broken anywhere, with its own direction per line. */
+@utility raw-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  unicode-bidi: plaintext;
+}
+
+/* The demo shop has a warm look of its own, so nobody mistakes it for the dashboard. */
+.storefront {
+  --background: #faf6ef;
+  --foreground: #2b2118;
+  --card: #fffdf9;
+  --card-foreground: #2b2118;
+  --card-edge: #ffffff;
+  --popover: #fffdf9;
+  --popover-foreground: #2b2118;
+  --primary: #3b2a1c;
+  --primary-foreground: #fdf8f0;
+  --secondary: #f1e8da;
+  --secondary-foreground: #3b2a1c;
+  --muted: #f5eee2;
+  --muted-foreground: #6d5a47;
+  --border: #e6dac7;
+  --input: #cfbfa6;
+  --ring: #9a6a3a;
+  --shop-accent: #9c4f24;
+  --shop-leaf: #55663c;
+  --shadow-card: 0 1px 2px rgb(70 45 20 / 6%), 0 14px 34px -22px rgb(70 45 20 / 30%);
+}
+
+.dark .storefront {
+  --background: #17110c;
+  --foreground: #f5ecdf;
+  --card: #201812;
+  --card-foreground: #f5ecdf;
+  --card-edge: rgb(255 240 220 / 6%);
+  --popover: #271e16;
+  --popover-foreground: #f5ecdf;
+  --primary: #f5ecdf;
+  --primary-foreground: #21170f;
+  --secondary: #2e231a;
+  --secondary-foreground: #f0e4d3;
+  --muted: #281f17;
+  --muted-foreground: #bfa98f;
+  --border: #3a2d21;
+  --input: #57442f;
+  --ring: #e0a36b;
+  --shop-accent: #eaa274;
+  --shop-leaf: #b3c48f;
+  --shadow-card: 0 18px 44px -30px rgb(0 0 0 / 80%);
+}
+
+/* A slider in the colours of the app. --fill is the share to the left of the thumb, or to the right
+   of it in Arabic. Browsers draw the unused part of an accent-coloured slider too dark on white. */
+@utility range {
+  height: 1.5rem;
+  cursor: pointer;
+  appearance: none;
+  background: transparent;
+  border-radius: 999px;
+  outline: none;
+  --to: right;
+  &:where([dir='rtl'] *) {
+    --to: left;
+  }
+  &:focus-visible {
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--ring) 70%, transparent);
+  }
+  &::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 999px;
+    background: linear-gradient(
+      to var(--to),
+      var(--money) var(--fill, 0%),
+      var(--input) var(--fill, 0%)
+    );
+  }
+  &::-moz-range-track {
+    height: 4px;
+    border-radius: 999px;
+    background: var(--input);
+  }
+  &::-moz-range-progress {
+    height: 4px;
+    border-radius: 999px;
+    background: var(--money);
+  }
+  &::-webkit-slider-thumb {
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    margin-top: -7px;
+    border-radius: 50%;
+    border: 3px solid var(--card);
+    background: var(--money);
+    box-shadow: 0 0 0 1px var(--money);
+  }
+  &::-moz-range-thumb {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    border: 3px solid var(--card);
+    background: var(--money);
+    box-shadow: 0 0 0 1px var(--money);
+  }
+}

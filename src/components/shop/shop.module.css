@@ -1,0 +1,137 @@
+/*
+ * The look of Sidra & Salt: a lime-washed wall in the green of sidr leaves, a ledge of salt stone,
+ * and products in the colours of what is in them. By day the sun falls through a mashrabiya, by
+ * night (dark theme) the candle lights the wall. What belongs to Nisba keeps the ink of the app.
+ */
+.shop.shop {
+  --primary: #2c3a20;
+  --primary-foreground: #f8f4ea;
+  --wall-top: #cdd6b4;
+  --wall-bottom: #a3b083;
+  --wall-ink: #1d2615;
+  --wall-ink-soft: #37452a;
+  --sun: #fffbe6;
+  --sun-strength: 0.62;
+  --glow-strength: 0.35;
+  --ledge-top: #fbf5e8;
+  --ledge-front: #ddd0b7;
+  --ledge-shade: #b9aa8b;
+}
+
+:global(.dark) .shop.shop {
+  --primary: #e9e2cd;
+  --primary-foreground: #1c2314;
+  --wall-top: #1e2717;
+  --wall-bottom: #313c22;
+  --wall-ink: #f6f0df;
+  --wall-ink-soft: #cdd2b6;
+  --sun: #ffd68f;
+  --sun-strength: 0.1;
+  --glow-strength: 1;
+  --ledge-top: #7a6a4c;
+  --ledge-front: #40341f;
+  --ledge-shade: #251d10;
+}
+
+/* Set together with --tone: the colour of one product, and the picture around it. */
+.toned {
+  --field: color-mix(in oklab, var(--tone) 30%, #fbf1de);
+  --niche: color-mix(in oklab, var(--tone) 52%, #fbeed6);
+  --niche-deep: color-mix(in oklab, var(--tone) 74%, #4a2c14);
+  --plinth: color-mix(in oklab, var(--tone) 12%, #fdf6e8);
+  --plinth-front: color-mix(in oklab, var(--tone) 34%, #eadbc0);
+}
+
+:global(.dark) .toned {
+  --field: color-mix(in oklab, var(--tone) 34%, #17110a);
+  --niche: color-mix(in oklab, var(--tone) 60%, #20160c);
+  --niche-deep: color-mix(in oklab, var(--tone) 34%, #0c0704);
+  --plinth: color-mix(in oklab, var(--tone) 40%, #57442b);
+  --plinth-front: color-mix(in oklab, var(--tone) 26%, #22180d);
+}
+
+.display {
+  font-family: var(--font-marcellus), var(--font-reem-kufi), var(--font-sans), serif;
+  font-weight: 400;
+}
+
+.wall {
+  background:
+    radial-gradient(
+      ellipse 42% 70% at 70% 72%,
+      rgb(255 190 92 / calc(var(--glow-strength) * 26%)),
+      transparent 72%
+    ),
+    linear-gradient(to bottom, var(--wall-top), var(--wall-bottom));
+}
+
+.ledge {
+  background: linear-gradient(
+    to bottom,
+    var(--ledge-top) 0 9px,
+    var(--ledge-shade) 9px 10px,
+    var(--ledge-front) 10px 100%
+  );
+}
+
+.flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: flicker 2.6s ease-in-out infinite;
+}
+
+.glow {
+  opacity: var(--glow-strength);
+  animation: breathe 2.6s ease-in-out infinite;
+}
+
+.smoke {
+  stroke-dasharray: 46 14;
+  animation: rise 7s linear infinite;
+}
+
+.mist {
+  transform-box: fill-box;
+  transform-origin: 100% 50%;
+  animation: spray 5s ease-out infinite;
+}
+
+@keyframes flicker {
+  0%,
+  100% {
+    transform: scale(1, 1) rotate(0deg);
+  }
+  28% {
+    transform: scale(0.95, 1.05) rotate(-1.6deg);
+  }
+  61% {
+    transform: scale(1.04, 0.95) rotate(1.8deg);
+  }
+}
+
+@keyframes breathe {
+  50% {
+    opacity: calc(var(--glow-strength) * 0.86);
+  }
+}
+
+@keyframes rise {
+  to {
+    stroke-dashoffset: -60;
+  }
+}
+
+@keyframes spray {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  18% {
+    opacity: 1;
+  }
+  55%,
+  100% {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+}
